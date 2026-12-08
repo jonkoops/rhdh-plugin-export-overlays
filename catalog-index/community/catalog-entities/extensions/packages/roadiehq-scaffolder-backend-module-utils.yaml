@@ -17,12 +17,12 @@ metadata:
     - software-templates
 spec:
   packageName: "@roadiehq/scaffolder-backend-module-utils"
-  # Tag: bs_1.54.6__4.1.2
-  dynamicArtifact: "oci://ghcr.io/redhat-developer/rhdh-plugin-export-overlays/roadiehq-scaffolder-backend-module-utils@sha256:aa5813e0322cb480f5cbd612c2093d5f7c19919066227ddbf63e7ab222cd29f7"
-  version: 4.1.2
+  # Tag: bs_1.54.9__4.2.1
+  dynamicArtifact: "oci://ghcr.io/redhat-developer/rhdh-plugin-export-overlays/roadiehq-scaffolder-backend-module-utils@sha256:7241d29cce381953cd14f043a7f20182d07463729a23fe27599329b17d174181"
+  version: 4.2.1
   backstage:
     role: backend-plugin-module
-    supportedVersions: 1.54.6
+    supportedVersions: 1.54.9
   author: Roadie
   support: community
   lifecycle: active

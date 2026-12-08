@@ -50,6 +50,10 @@ export default playwrightDefineConfig({
       testMatch: /tests\/specs\/notifications-email\.spec\.ts/,
     },
     {
+      name: "backstage-openssl-pqc-https",
+      testMatch: /tests\/specs\/openssl-pqc-https\.spec\.ts/,
+    },
+    {
       name: "backstage-signals",
       testMatch: /tests\/specs\/signals\.spec\.ts/,
     },
@@ -64,6 +68,10 @@ export default playwrightDefineConfig({
       testMatch: /tests\/specs\/gitlab-scaffolder-actions\.spec\.ts/,
     },
     {
+      name: "backstage-github-scaffolder-actions",
+      testMatch: /tests\/specs\/github-scaffolder-actions\.spec\.ts/,
+    },
+    {
       name: "backstage-auth",
       testMatch: /tests\/specs\/auth\.spec\.ts/,
     },
@@ -74,6 +82,14 @@ export default playwrightDefineConfig({
     {
       name: "backstage-gitlab-auth",
       testMatch: /tests\/specs\/gitlab-auth\.spec\.ts/,
+    },
+    {
+      name: "backstage-ldap-auth",
+      testMatch: /tests\/specs\/ldap-auth\.spec\.ts/,
+    },
+    {
+      name: "backstage-github-auth",
+      testMatch: /tests\/specs\/github-auth\.spec\.ts/,
     },
   ],
 });

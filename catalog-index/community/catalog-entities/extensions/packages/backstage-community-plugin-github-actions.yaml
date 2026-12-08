@@ -16,29 +16,16 @@ metadata:
   tags: []
 spec:
   packageName: "@backstage-community/plugin-github-actions"
-  # Tag: bs_1.54.6__1.4.0
-  dynamicArtifact: "oci://ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-github-actions@sha256:440da170af5c92b9cc4c17a81805c2d652e8a4901d0ee7afdfffd5e327d24513"
+  # Tag: bs_1.54.9__1.4.0
+  dynamicArtifact: "oci://ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-github-actions@sha256:724fe7625b9558edd2aa0f14de28030a2d335fdf7952fa308501fc23120d239f"
   version: 1.4.0
   backstage:
     role: frontend-plugin
-    supportedVersions: 1.54.6
+    supportedVersions: 1.54.9
   author: Red Hat
   support: community
   lifecycle: active
   partOf:
     - github-actions
-  appConfigExamples:
-    - title: Default configuration
-      content:
-        dynamicPlugins:
-          frontend:
-            backstage-community.plugin-github-actions:
-              mountPoints:
-                - mountPoint: entity.page.ci/cards
-                  importName: EntityGithubActionsContent
-                  config:
-                    layout:
-                      gridColumn: 1 / -1
-                    if:
-                      allOf:
-                        - isGithubActionsAvailable
+  appConfigNotRequired: true
+  appConfigExamples: []

@@ -13,16 +13,25 @@ import {
 } from "../../support/constants/microsoft.js";
 
 import {
+  catalogQuery,
   checkGroupDisplayNamesInCatalog,
   checkUserDisplayNamesInCatalog,
   groupHasRelation,
 } from "../../support/api/catalog-query-helpers.js";
 
-/** Static token from tests/config/microsoft/value-file.yaml */
+/** Static token from tests/config/microsoft/app-config-rhdh.yaml */
 const CATALOG_TOKEN = "microsoft-e2e-token";
 const APP_CONFIG_PATH = "tests/config/microsoft/app-config-rhdh.yaml";
 const HOMEPAGE_WRAPPER_DIST_NAME =
   "red-hat-developer-hub-backstage-plugin-homepage";
+/** Display names expected after MS Graph ingestion (login resolvers need these). */
+const MICROSOFT_INGESTED_USERS = [
+  "TEST Admin",
+  "TEST Atena",
+  "TEST Elio",
+  "TEST Tyke",
+  "TEST Zeus",
+] as const;
 
 type AppConfig = Record<string, unknown>;
 
@@ -107,8 +116,12 @@ async function applyAppConfigAndRestart(
     ns,
   );
   await rhdh.scaleDownAndRestart();
+  const deployment =
+    rhdh.deploymentConfig.method === "operator"
+      ? "backstage-developer-hub"
+      : "redhat-developer-hub";
   // waitUntilReady() is true while the old pod still serves; gate on rollout completion.
-  await $`oc rollout status deployment/redhat-developer-hub -n ${ns} --timeout=300s`;
+  await $`oc rollout status deployment/${deployment} -n ${ns} --timeout=300s`;
   await rhdh.waitUntilReady();
 }
 
@@ -145,7 +158,6 @@ test.describe(
           appConfig: APP_CONFIG_PATH,
           secrets: "tests/config/microsoft/rhdh-secrets.yaml",
           dynamicPlugins: "tests/config/microsoft/dynamic-plugins.yaml",
-          valueFile: "tests/config/microsoft/value-file.yaml",
           disablePlugins: [HOMEPAGE_WRAPPER_DIST_NAME],
         });
       });
@@ -199,6 +211,17 @@ test.describe(
       }
 
       await applyAppConfigAndRestart(rhdhDeployment, config);
+      // Mid-suite restart can clear catalog until MS Graph re-ingests; login
+      // resolvers need Users present (operator local DB is especially exposed).
+      await expect
+        .poll(
+          () =>
+            checkUserDisplayNamesInCatalog(baseUrl, CATALOG_TOKEN, [
+              ...MICROSOFT_INGESTED_USERS,
+            ]),
+          { timeout: 120_000, intervals: [3_000] },
+        )
+        .toBe(true);
     }
 
     test("Ingestion of Microsoft users and groups", async () => {
@@ -208,11 +231,7 @@ test.describe(
         .poll(
           () =>
             checkUserDisplayNamesInCatalog(baseUrl, CATALOG_TOKEN, [
-              "TEST Admin",
-              "TEST Atena",
-              "TEST Elio",
-              "TEST Tyke",
-              "TEST Zeus",
+              ...MICROSOFT_INGESTED_USERS,
             ]),
           { timeout: 120_000, intervals: [3_000] },
         )
@@ -367,6 +386,37 @@ test.describe(
 
       await setMicrosoftResolver("emailMatchingUserEntityAnnotation", false);
 
+      // Wait for MS Graph provider to sync the email annotation onto User
+      // entities.  The emailMatchingUserEntityAnnotation resolver matches
+      // against microsoft.com/email; the preceding ingestion test only
+      // verifies display names, which can be present before the email
+      // annotation is populated.
+      await expect
+        .poll(
+          async () => {
+            const users = await catalogQuery(
+              baseUrl,
+              CATALOG_TOKEN,
+              "kind=user",
+            );
+            return users.some((user) => {
+              const annotations = (
+                user as {
+                  metadata?: {
+                    annotations?: Record<string, string>;
+                  };
+                }
+              )?.metadata?.annotations;
+              return (
+                annotations?.["microsoft.com/email"] ===
+                MICROSOFT_TEST_USERS.zeus
+              );
+            });
+          },
+          { timeout: 60_000, intervals: [3_000] },
+        )
+        .toBe(true);
+
       const login = await loginHelper.microsoftAzureLogin(
         MICROSOFT_TEST_USERS.zeus,
         process.env.VAULT_DEFAULT_USER_PASSWORD_2!,
@@ -456,7 +506,8 @@ test.describe(
       );
       expect(login).toBe("Login successful");
 
-      await page.reload();
+      await page.goto("/settings");
+      await uiHelper.verifyHeading("TEST Zeus");
 
       const cookies = await page.context().cookies();
       const authCookie = cookies.find(
@@ -471,8 +522,6 @@ test.describe(
       expect(actualDuration).toBeGreaterThan(threeDays - tolerance);
       expect(actualDuration).toBeLessThan(threeDays + tolerance);
 
-      await page.goto("/settings");
-      await uiHelper.verifyHeading("TEST Zeus");
       await loginHelper.signOut();
     });
   },

@@ -36,7 +36,11 @@ test.describe("Admin > Extensions", () => {
     uiHelper = u;
     extensions = new ExtensionsPage(page, uiHelper);
     await loginHelper.loginAsKeycloakUser();
-    await uiHelper.openSidebar("Extensions");
+    const extensionsNav = page.getByRole("link", { name: "Extensions" });
+    if (!(await extensionsNav.isVisible())) {
+      await page.getByRole("button", { name: "Administration" }).click();
+    }
+    await extensionsNav.click();
     await uiHelper.verifyHeading("Extensions");
   });
 
@@ -233,8 +237,8 @@ test.describe("Admin > Extensions", () => {
       uiHelper,
     }) => {
       const plugin = "Adoption Insights for Red Hat Developer Hub";
-      const packageName =
-        "oci://quay.io/rhdh/red-hat-developer-hub-backstage-plugin-adoption-insights";
+      const packageSuffix =
+        "red-hat-developer-hub-backstage-plugin-adoption-insights";
 
       await extensions.searchExtensions(plugin);
       await extensions.waitForSearchResults(plugin);
@@ -246,7 +250,9 @@ test.describe("Admin > Extensions", () => {
       await uiHelper.clickButton("Actions");
       await page.getByText("Edit").click();
       await uiHelper.verifyHeading(plugin);
-      await uiHelper.verifyText(`- package: ${packageName}`, false);
+      await uiHelper.verifyText(
+        new RegExp(`-\\s+package:\\s+oci://.+/${packageSuffix}`),
+      );
 
       await uiHelper.verifyText(/^\s+(disabled:\sfalse|enabled:\strue)/);
       await uiHelper.verifyText("Apply");
@@ -289,7 +295,7 @@ test.describe("Admin > Extensions", () => {
       await uiHelper.verifyHeading(plugin);
     });
 
-    test("Enable plugin from catalog extension page", async ({
+    test("Disable plugin from catalog extension page requires backend restart", async ({
       page,
       uiHelper,
     }) => {
@@ -304,11 +310,14 @@ test.describe("Admin > Extensions", () => {
       await page.getByTestId("plugin-actions").click();
       await expect(page.getByLabel("EditPlugin")).toBeVisible();
       await page.getByTestId("disable-plugin").click();
-      await expect(page.getByTestId("enable-plugin")).toBeVisible();
-      // Following step is commented out due to the bug in nfs https://redhat.atlassian.net/browse/RHDHBUGS-3701
-      // await expect(page.getByRole("alert")).toContainText(
-      //   `The ${plugin} plugin requires a restart of the backend system to finish installing, updating, enabling or disabling.`,
-      // );
+
+      const restartAlert = page
+        .getByRole("alert")
+        .filter({ hasText: "Backend restart required" });
+      await expect(restartAlert).toBeVisible();
+      await expect(restartAlert).toContainText(
+        `The ${plugin} plugin requires a restart of the backend system to finish installing, updating, enabling or disabling.`,
+      );
     });
   });
 

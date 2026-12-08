@@ -1,17 +1,15 @@
 {
-  "metadata": {
-    "catalog-index-image": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/plugin-catalog-index:2.2-bs_1.54.6-646d983"
-  },
+  "metadata": {},
   "plugins": {
     "backstage-community-plugin-3scale-backend": {
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-3scale-backend:bs_1.54.6__3.17.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-3scale-backend:bs_1.54.9__3.17.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:a8458d66e67e253b4e80f2a6e7fc2dc5f4d4df014023a3e137feaf1672558162"
+          "digest": "sha256:7241f2e2ee9c2fb7ff4fabad0bd4644a76677d6b4a6d77c4b33a25a71de3bc03"
         },
         "dpdy": {
           "status": "skip"
@@ -29,11 +27,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-acr:bs_1.54.6__1.28.1"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-acr:bs_1.54.9__1.28.1"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:ca3858e7e07f473266a685e49c79adf9bda1521b3b360a3f4f1be8968853e1d4"
+          "digest": "sha256:8cbc0b4474964fd9bb6b1520c6e58e3d5b686363d55c86aab2d8518842217246"
         },
         "dpdy": {
           "status": "skip"
@@ -47,15 +45,37 @@
       "workspace": "acr",
       "overall": "pass"
     },
+    "apic-backstage": {
+      "stages": {
+        "bootstrap": {
+          "status": "pass",
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/apic-backstage:bs_1.54.9__1.0.4"
+        },
+        "image-metadata-fetch": {
+          "status": "pass",
+          "digest": "sha256:21f837d14fba49b47069a4657bab78119618b118088082e95e4497abb3c9efd3"
+        },
+        "dpdy": {
+          "status": "skip"
+        },
+        "catalog-index": {
+          "status": "pass"
+        }
+      },
+      "package": "apic-backstage",
+      "version": "1.0.4",
+      "workspace": "apiconnect",
+      "overall": "pass"
+    },
     "backstage-community-plugin-argocd-backend": {
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-argocd-backend:bs_1.54.6__1.7.2"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-argocd-backend:bs_1.54.9__1.7.2"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:0c353124372fe16ba8a799dcd39b42fa9c618f28a40bc29bd7bcab5c58ba48ee"
+          "digest": "sha256:e013a1e134b14135131c036a52a0e7264efd1a9f5845e3861a40cd4da7808c59"
         },
         "dpdy": {
           "status": "skip"
@@ -69,15 +89,37 @@
       "workspace": "argocd",
       "overall": "pass"
     },
+    "backstage-community-plugin-argocd": {
+      "stages": {
+        "bootstrap": {
+          "status": "pass",
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-argocd:bs_1.54.9__3.1.3"
+        },
+        "image-metadata-fetch": {
+          "status": "pass",
+          "digest": "sha256:cbb650ce0fb9a0bb4b2b942af540df9d331803d2e438a73769a9641008356081"
+        },
+        "dpdy": {
+          "status": "skip"
+        },
+        "catalog-index": {
+          "status": "pass"
+        }
+      },
+      "package": "@backstage-community/plugin-argocd",
+      "version": "3.1.3",
+      "workspace": "argocd",
+      "overall": "pass"
+    },
     "backstage-community-plugin-azure-devops-backend": {
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-azure-devops-backend:bs_1.54.6__0.32.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-azure-devops-backend:bs_1.54.9__0.32.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:1c362d55b223b33acb89b50d555cc4d1ab10c904a89d9e13c4094108f59275c7"
+          "digest": "sha256:dab6e8f50506af9e281e64a2b0a57158f550d43c5ea82357006317f613cd5d19"
         },
         "dpdy": {
           "status": "skip"
@@ -95,11 +137,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-azure-devops:bs_1.54.6__0.34.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-azure-devops:bs_1.54.9__0.34.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:894f1f1ac7106e9fced61511e9033c392dbaec5c592a755bdbc80539d8fbb533"
+          "digest": "sha256:937e5502a59ac14c768389eef66e2fdf97310135db16238087f27c219b423bd3"
         },
         "dpdy": {
           "status": "skip"
@@ -117,11 +159,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-plugin-catalog-backend-module-bitbucket-cloud:bs_1.54.6__0.5.14"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-plugin-catalog-backend-module-bitbucket-cloud:bs_1.54.9__0.5.14"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:7522d8e8dabaf739d63fb518d78c1262c6ffd8089b54133526530867ec3cb63a"
+          "digest": "sha256:def84091f93d4674a82b2b297f936d0947f56eb2a4b8b40e97eb34dc2a349272"
         },
         "dpdy": {
           "status": "skip"
@@ -139,11 +181,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-plugin-catalog-backend-module-bitbucket-server:bs_1.54.6__0.5.14"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-plugin-catalog-backend-module-bitbucket-server:bs_1.54.9__0.5.14"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:743d1c1eeea8df7f00dd0ae0d51260e7a1ee3ef9da395968e146abda23d1e51d"
+          "digest": "sha256:bedd89782fab86f6896dcb78a639608ca0db6ab2c971f6fce5a7731978f292df"
         },
         "dpdy": {
           "status": "skip"
@@ -161,11 +203,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-plugin-scaffolder-backend-module-azure:bs_1.54.6__0.2.25"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-plugin-scaffolder-backend-module-azure:bs_1.54.9__0.2.25"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:815dd1b474e0d3395cc59fa6ff6fd8a4e45638058411b34bd85d50e258bfd4b0"
+          "digest": "sha256:948f9d6fc4dc29bc522bab1564ccaec570a7079fb2ff3367aa77d1af65f9cda7"
         },
         "dpdy": {
           "status": "skip"
@@ -183,11 +225,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-plugin-scaffolder-backend-module-bitbucket-cloud:bs_1.54.6__0.3.10"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-plugin-scaffolder-backend-module-bitbucket-cloud:bs_1.54.9__0.3.10"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:743b25c61195dbedd7634f3a0e6f9b76b794414b3bd1fd0071ebf5bf9a939e5b"
+          "digest": "sha256:d3afff5132f8a641831554e4975c34a657865311f1c60fcfc65e511f72c48082"
         },
         "dpdy": {
           "status": "skip"
@@ -205,11 +247,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-plugin-scaffolder-backend-module-bitbucket-server:bs_1.54.6__0.2.25"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-plugin-scaffolder-backend-module-bitbucket-server:bs_1.54.9__0.2.25"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:b3e28c518bc0d6a541a0afd6781e1d6e4ccc1d06112754da46486df360eac7cd"
+          "digest": "sha256:dc56a007c781879bbe130aaa702ce6453a93098b39aa90335aa4765c92fe5f28"
         },
         "dpdy": {
           "status": "skip"
@@ -227,11 +269,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-plugin-scaffolder-backend-module-gerrit:bs_1.54.6__0.2.24"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-plugin-scaffolder-backend-module-gerrit:bs_1.54.9__0.2.24"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:ada510307579e63a867e3147f90db61e29ef466ecdef5f798227886f92a20d16"
+          "digest": "sha256:37d69dfac677c1b0a72168e521238290b48d4013be37390386a9ef9d78835dee"
         },
         "dpdy": {
           "status": "skip"
@@ -249,11 +291,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-dynatrace:bs_1.54.6__10.23.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-dynatrace:bs_1.54.9__10.23.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:e65fefd6a3a8035c7462fd9c0b3dcd60784cfba281faffdfd07624591eea01de"
+          "digest": "sha256:ce56139984d11eb07321a063ea3549d4cd58748a3c878545874348cf4c448ef6"
         },
         "dpdy": {
           "status": "skip"
@@ -271,11 +313,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-github-actions:bs_1.54.6__1.4.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-github-actions:bs_1.54.9__1.4.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:440da170af5c92b9cc4c17a81805c2d652e8a4901d0ee7afdfffd5e327d24513"
+          "digest": "sha256:724fe7625b9558edd2aa0f14de28030a2d335fdf7952fa308501fc23120d239f"
         },
         "dpdy": {
           "status": "skip"
@@ -293,11 +335,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-github-issues:bs_1.54.6__1.4.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-github-issues:bs_1.54.9__1.4.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:ee9c700f7b24f5862daf0ec429cf99ec3cc2685fc8817ac06eb9614e5950739b"
+          "digest": "sha256:6ee292d2093e8144d2f41559974005be3660be8a845ba6a958fdd489b493dea2"
         },
         "dpdy": {
           "status": "skip"
@@ -315,11 +357,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-jenkins-backend:bs_1.54.6__0.31.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-jenkins-backend:bs_1.54.9__0.31.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:33acead1e6463746963357bae42dfe361fc606eb615277ed4b6b6b1d21aea6b9"
+          "digest": "sha256:8111b91a71ee03b401bc8032c41eb3815e1a9dda7db8c87b4bbd1949be86593c"
         },
         "dpdy": {
           "status": "skip"
@@ -337,11 +379,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-jenkins:bs_1.54.6__0.34.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-jenkins:bs_1.54.9__0.34.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:83886febde1a4b3d37da66386464a55e2eca4cc7d2ecacd3c7897222d9aac623"
+          "digest": "sha256:9d27e4bee9e6b565c87020e8b781c15f0d2ffb6816a9c6684a7a94802f3c1868"
         },
         "dpdy": {
           "status": "skip"
@@ -359,11 +401,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-jfrog-artifactory:bs_1.54.6__2.0.3"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-jfrog-artifactory:bs_1.54.9__2.0.3"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:c4f51273c8c2d3143a2e61c06bcccd076846c37a3d3ffeaa862653605d6fe9df"
+          "digest": "sha256:809279691a1d8a22cfab513d8caa6a3efb96c81c5b9ce20341207a61289b2e7f"
         },
         "dpdy": {
           "status": "skip"
@@ -381,11 +423,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-lighthouse:bs_1.54.6__0.26.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-lighthouse:bs_1.54.9__0.26.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:96073ea769c6fd8d3ab3d6a0477e691cd6c1aa36a1cb2018911214a60288bd2f"
+          "digest": "sha256:e3caf3125726b2a48499957f1fc845a6384c5bced8d1204171cd0d1dfc71f106"
         },
         "dpdy": {
           "status": "skip"
@@ -403,11 +445,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-nexus-repository-manager:bs_1.54.6__1.27.4"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-nexus-repository-manager:bs_1.54.9__1.27.4"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:0b2ce60598daf3d0e1050bca5907619df34f6f4176f1c7dfdc7cea2afb6c1307"
+          "digest": "sha256:d6763e80c1962a0089e19e2b907595623d596726ec9071f3deb0fee16154e53b"
         },
         "dpdy": {
           "status": "skip"
@@ -425,11 +467,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/pagerduty-backstage-plugin-backend:bs_1.54.6__0.14.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/pagerduty-backstage-plugin-backend:bs_1.54.9__0.14.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:148e0ebe497e64719a5a9637ef1546160ca072be744d5467b67cc22b4ee30ea1"
+          "digest": "sha256:f4d798a43fa022d87e31a0cf6042b8103478ce5bfdfa637c91a250288237eab6"
         },
         "dpdy": {
           "status": "skip"
@@ -447,11 +489,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/pagerduty-backstage-plugin:bs_1.54.6__0.21.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/pagerduty-backstage-plugin:bs_1.54.9__0.21.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:1e220469f9698dd445a49739e403936e215f7bc456a62f20239b23c8b26385b1"
+          "digest": "sha256:5827313d2e22c5455b1a351e43d1a939a3b66a54fa61313deee2878c6bab34cc"
         },
         "dpdy": {
           "status": "skip"
@@ -469,11 +511,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-quay-backend:bs_1.54.6__1.18.1"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-quay-backend:bs_1.54.9__1.18.1"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:e4c0527cc25e73c0c0ea35f06d97039355262e370ccc69b39ed08add560ae06d"
+          "digest": "sha256:9b423dcb8d8e27712caf5a750af7da4c2975451e73f527b7855a18b0cb6bf95d"
         },
         "dpdy": {
           "status": "skip"
@@ -491,11 +533,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-quay:bs_1.54.6__1.38.3"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-quay:bs_1.54.9__1.38.3"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:e6aaf6936e4714e2042ef1f22061588f4bf4d81cf4b2e039e3abe5b2e5d25004"
+          "digest": "sha256:f587b22f71e8baa3f2827366215dbba70c3f2f8c9398409778815766d28fb1d0"
         },
         "dpdy": {
           "status": "skip"
@@ -513,11 +555,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-scaffolder-backend-module-quay:bs_1.54.6__2.22.1"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-scaffolder-backend-module-quay:bs_1.54.9__2.22.1"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:10a56ce1c71e4212fd1b067832577e75c804d0a9ecf2683a54d97f0ac9644096"
+          "digest": "sha256:21c812da07a5a15b4b99336c7766259600a8ccca01e284718f56ca9187942558"
         },
         "dpdy": {
           "status": "skip"
@@ -535,11 +577,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/roadiehq-backstage-plugin-argo-cd-backend:bs_1.54.6__4.8.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/roadiehq-backstage-plugin-argo-cd-backend:bs_1.54.9__4.9.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:87307af8cf4f4ba6cbf21c9233c15902dd920394045ec5fc188f4a6f0b0cf73f"
+          "digest": "sha256:c521ebf99b33a45b6cd1d05de26d17c76ceb28521832a39113d08d04deda6cb8"
         },
         "dpdy": {
           "status": "skip"
@@ -549,7 +591,7 @@
         }
       },
       "package": "@roadiehq/backstage-plugin-argo-cd-backend",
-      "version": "4.8.0",
+      "version": "4.9.0",
       "workspace": "roadie-backstage-plugins",
       "overall": "pass"
     },
@@ -557,11 +599,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/roadiehq-backstage-plugin-datadog:bs_1.54.6__2.7.2"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/roadiehq-backstage-plugin-datadog:bs_1.54.9__2.8.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:fc45c6e8986002de26d3dcf8b66232a2e58ecb59dabd035631a3e14bd9c97ec3"
+          "digest": "sha256:e9488c2164d62db96dee15eb232be776b63d80dadd70db473650a159b178f68c"
         },
         "dpdy": {
           "status": "skip"
@@ -571,7 +613,7 @@
         }
       },
       "package": "@roadiehq/backstage-plugin-datadog",
-      "version": "2.7.2",
+      "version": "2.8.0",
       "workspace": "roadie-backstage-plugins",
       "overall": "pass"
     },
@@ -579,11 +621,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/roadiehq-backstage-plugin-github-insights:bs_1.54.6__3.5.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/roadiehq-backstage-plugin-github-insights:bs_1.54.9__3.6.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:513e05df6aa99aa434083427ee74bb9ca3597a4cedbca7eff8e43fd9a5f72403"
+          "digest": "sha256:863eda525532b6b3f0a7d8e04cd38f01e1073c0819d91a6a47acab23b40d68b1"
         },
         "dpdy": {
           "status": "skip"
@@ -593,7 +635,7 @@
         }
       },
       "package": "@roadiehq/backstage-plugin-github-insights",
-      "version": "3.5.0",
+      "version": "3.6.0",
       "workspace": "roadie-backstage-plugins",
       "overall": "pass"
     },
@@ -601,11 +643,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/roadiehq-backstage-plugin-github-pull-requests:bs_1.54.6__3.7.1"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/roadiehq-backstage-plugin-github-pull-requests:bs_1.54.9__3.9.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:36cf6196d0c22066009664995f485a69871dff88efa05c2467d99a420bfded36"
+          "digest": "sha256:39cb49efa8dec6e7ca0329d161c99ecd77e1993dd82306eb23fdd9af8892c945"
         },
         "dpdy": {
           "status": "skip"
@@ -615,7 +657,7 @@
         }
       },
       "package": "@roadiehq/backstage-plugin-github-pull-requests",
-      "version": "3.7.1",
+      "version": "3.9.0",
       "workspace": "roadie-backstage-plugins",
       "overall": "pass"
     },
@@ -623,11 +665,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/roadiehq-scaffolder-backend-argocd:bs_1.54.6__1.8.1"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/roadiehq-scaffolder-backend-argocd:bs_1.54.9__1.9.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:bbf5fb0c874c80e62ad4a4e85892cbd5bffe039deb327d3f13770dd1b45911b4"
+          "digest": "sha256:eb32ff1a4a3e69477f81d69c06caa068e36c0c7f7a43ddf13cf08245a9d20c52"
         },
         "dpdy": {
           "status": "skip"
@@ -637,7 +679,7 @@
         }
       },
       "package": "@roadiehq/scaffolder-backend-argocd",
-      "version": "1.8.1",
+      "version": "1.9.0",
       "workspace": "roadie-backstage-plugins",
       "overall": "pass"
     },
@@ -645,11 +687,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/roadiehq-scaffolder-backend-module-utils:bs_1.54.6__4.1.2"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/roadiehq-scaffolder-backend-module-utils:bs_1.54.9__4.2.1"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:aa5813e0322cb480f5cbd612c2093d5f7c19919066227ddbf63e7ab222cd29f7"
+          "digest": "sha256:7241d29cce381953cd14f043a7f20182d07463729a23fe27599329b17d174181"
         },
         "dpdy": {
           "status": "skip"
@@ -659,7 +701,7 @@
         }
       },
       "package": "@roadiehq/scaffolder-backend-module-utils",
-      "version": "4.1.2",
+      "version": "4.2.1",
       "workspace": "roadie-backstage-plugins",
       "overall": "pass"
     },
@@ -667,11 +709,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-scaffolder-backend-module-servicenow:bs_1.54.6__2.17.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-scaffolder-backend-module-servicenow:bs_1.54.9__2.17.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:af544a0b77f07e35d9934c22b811fdd555914623bd60d1baa1d150c6f71a09f5"
+          "digest": "sha256:06e8353ce03f342403bf4131958d9fbcfcf6f846db657f02cef8e5c067009a44"
         },
         "dpdy": {
           "status": "skip"
@@ -689,11 +731,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-scaffolder-backend-module-sonarqube:bs_1.54.6__2.17.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-scaffolder-backend-module-sonarqube:bs_1.54.9__2.17.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:81eeb55c7b37be5b09426c42d09edd0f96293be5bfcfddf002be8acedcddbfe2"
+          "digest": "sha256:8a32ed9a31e78b590ee55942a9484e3e6972c1b58688306dedc7ae0611909638"
         },
         "dpdy": {
           "status": "skip"
@@ -711,11 +753,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-sonarqube-backend:bs_1.54.6__1.2.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-sonarqube-backend:bs_1.54.9__1.3.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:0a85dda76cc59f6370b1bbdb2b034ce14a9c44b22aa31ebf993df1314f664b89"
+          "digest": "sha256:c1914ef98d11c02e77e7108e1c9e87a6b84ae21a1b365164420f0f3f909993ac"
         },
         "dpdy": {
           "status": "skip"
@@ -725,7 +767,7 @@
         }
       },
       "package": "@backstage-community/plugin-sonarqube-backend",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "workspace": "sonarqube",
       "overall": "pass"
     },
@@ -733,11 +775,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-sonarqube:bs_1.54.6__1.2.0"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-sonarqube:bs_1.54.9__1.3.0"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:99405f3b021349e5c82aa9c960cb3060c09fefbe56032941c7b067710516e1a4"
+          "digest": "sha256:4d447e33a460b2098254361d9ef1f03e223bcabed02066692f0d19ddbc154309"
         },
         "dpdy": {
           "status": "skip"
@@ -747,7 +789,7 @@
         }
       },
       "package": "@backstage-community/plugin-sonarqube",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "workspace": "sonarqube",
       "overall": "pass"
     },
@@ -755,11 +797,11 @@
       "stages": {
         "bootstrap": {
           "status": "pass",
-          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-tekton:bs_1.54.6__4.0.5"
+          "oci_ref": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-tekton:bs_1.54.9__4.0.5"
         },
         "image-metadata-fetch": {
           "status": "pass",
-          "digest": "sha256:ad9d6064f7f72d8e4ee4cd1b91531305ef40e307b02333f5e09aca8739362db9"
+          "digest": "sha256:7eb13156e97b9afaed3ae336c4e01b8029531ebee8eb64bd651969aaaa45040d"
         },
         "dpdy": {
           "status": "skip"
@@ -775,8 +817,8 @@
     }
   },
   "summary": {
-    "total": 35,
-    "succeeded": 35,
+    "total": 37,
+    "succeeded": 37,
     "failed": 0
   },
   "status": "success"

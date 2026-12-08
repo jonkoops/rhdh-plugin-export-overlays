@@ -16,29 +16,16 @@ metadata:
   tags: []
 spec:
   packageName: "@backstage-community/plugin-jenkins"
-  # Tag: bs_1.54.6__0.34.0
-  dynamicArtifact: "oci://ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-jenkins@sha256:83886febde1a4b3d37da66386464a55e2eca4cc7d2ecacd3c7897222d9aac623"
+  # Tag: bs_1.54.9__0.34.0
+  dynamicArtifact: "oci://ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-jenkins@sha256:9d27e4bee9e6b565c87020e8b781c15f0d2ffb6816a9c6684a7a94802f3c1868"
   version: 0.34.0
   backstage:
     role: frontend-plugin
-    supportedVersions: 1.54.6
+    supportedVersions: 1.54.9
   author: Red Hat
   support: community
   lifecycle: active
   partOf:
     - jenkins
-  appConfigExamples:
-    - title: Default configuration
-      content:
-        dynamicPlugins:
-          frontend:
-            backstage-community.plugin-jenkins:
-              mountPoints:
-                - mountPoint: entity.page.ci/cards
-                  importName: EntityJenkinsContent
-                  config:
-                    layout:
-                      gridColumn: 1 / -1
-                    if:
-                      allOf:
-                        - isJenkinsAvailable
+  appConfigNotRequired: true
+  appConfigExamples: []
